@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Orodha ya Wanafunzi</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid black; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Orodha ya Wanafunzi Shule</h1>
+    <a href="/wanafunzi/ongeza/" style="background-color: #27ae60; color: white; padding: 10px; text-decoration: none; border-radius: 5px; display: inline-block; margin-bottom: 20px;">+ Ongeza Mwanafunzi Mpya</a>
+
+    
+    <table>
+        <tr>
+            <th>Namba ya Kuingia</th>
+            <th>Jina Kamili</th>
+            <th>Darasa (Form)</th>
+        </tr>
+        {% for mwanafunzi in wanafunzi %}
+        <tr>
+            <td>{{ mwanafunzi.admission_number }}</td>
+            <td>{{ mwanafunzi.first_name }} {{ mwanafunzi.last_name }}</td>
+            <td>{{ mwanafunzi.form }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">Hakuna wanafunzi waliowekwa bado.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

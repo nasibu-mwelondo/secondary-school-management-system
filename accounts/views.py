@@ -1,0 +1,56 @@
+from django.shortcuts import render, redirect
+from .models import Student, Teacher, Subject
+from .forms import StudentForm, TeacherForm, SubjectForm
+
+def dashboard(request):
+    idadi_ya_wanafunzi = Student.objects.count() 
+    idadi_ya_walimu = Teacher.objects.count()
+    idadi_ya_masomo = Subject.objects.count()
+    return render(request, 'accounts/dashboard.html', {
+        'idadi_ya_wanafunzi': idadi_ya_wanafunzi,
+        'idadi_ya_walimu': idadi_ya_walimu,
+        'idadi_ya_masomo': idadi_ya_masomo
+    })
+
+def student_list(request):
+    wanafunzi = Student.objects.all()
+    return render(request, 'accounts/student_list.html', {'wanafunzi': wanafunzi})
+
+def add_student(request):
+    if request.method == 'POST':
+        form = StudentForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('student_list')
+    else:
+        form = StudentForm()
+    return render(request, 'accounts/add_student.html', {'form': form})
+
+def teacher_list(request):
+    walimu = Teacher.objects.all()
+    return render(request, 'accounts/teacher_list.html', {'walimu': walimu})
+
+def add_teacher(request):
+    if request.method == 'POST':
+        form = TeacherForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('teacher_list')
+    else:
+        form = TeacherForm()
+    return render(request, 'accounts/add_teacher.html', {'form': form})
+
+# HAPA NDIYO VIEWS ZA MASOMO ZIPO
+def subject_list(request):
+    masomo = Subject.objects.all()
+    return render(request, 'accounts/subject_list.html', {'masomo': masomo})
+
+def add_subject(request):
+    if request.method == 'POST':
+        form = SubjectForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('subject_list')
+    else:
+        form = SubjectForm()
+    return render(request, 'accounts/add_subject.html', {'form': form})

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Shule Yangu</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f7f6; }
+        .navbar { background-color: #2c3e50; overflow: hidden; padding: 15px 20px; }
+        .navbar a { color: white; text-decoration: none; margin-right: 20px; font-weight: bold; font-size: 16px; }
+        .navbar a:hover { color: #f1c40f; }
+        .container { padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: inline-block; width: 250px; text-align: center; margin-right: 20px; }
+        .card h2 { margin: 0; color: #34495e; font-size: 36px; }
+        .card p { color: #7f8c8d; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <!-- Hapa ni Menu ya Juu (Navigation) -->
+    <div class="navbar">
+        <a href="/">Dashboard</a>
+        <a href="/wanafunzi/">Wanafunzi</a>
+    </div>
+
+    <div class="container">
+        <h1>Karibu kwenye Mfumo wa Shule</h1>
+        <p>Hapa ni muhtasari wa shule yako kwa sasa:</p>
+
+        <!-- Hapa ni Kadi inayoonyesha idadi ya wanafunzi -->
+        <div class="card">
+            <h2>{{ idadi_ya_wanafunzi }}</h2>
+            <p>Jumla ya Wanafunzi</p>
+        </div>
+        <div class="card">
+            <h2>{{ idadi_ya_walimu }}</h2>
+            <p>Jumla ya Walimu</p>
+        </div>
+        <div class="card">
+            <h2>{{ idadi_ya_masomo }}</h2>
+            <p>Jumla ya Masomo</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

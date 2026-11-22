@@ -1,0 +1,12 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.dashboard, name='dashboard'),
+    path('wanafunzi/', views.student_list, name='student_list'),
+    path('wanafunzi/ongeza/', views.add_student, name='add_student'),
+    path('walimu/', views.teacher_list, name='teacher_list'),    
+    path('walimu/ongeza/', views.add_teacher, name='add_teacher'), 
+     path('masomo/', views.subject_list, name='subject_list'),
+        path('masomo/ongeza/', views.add_subject, name='add_subject'),
+]
