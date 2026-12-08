@@ -17,11 +17,11 @@
         <a href="/">Dashboard</a>
         <a href="/wanafunzi/">Wanafunzi</a>
         <a href="/walimu/">Walimu</a>
+        <a href="/masomo/">Masomo</a>
     </div>
 
     <h1>Orodha ya Walimu</h1>
     
-    <!-- Kitufe cha kuongeza mwalimu kipya -->
     <a href="/walimu/ongeza/" class="btn">+ Ongeza Mwalimu Mpya</a>
 
     <table>
@@ -29,14 +29,20 @@
             <th>Namba ya Mwalimu</th>
             <th>Jina Kamili</th>
             <th>Namba ya Simu</th>
-            <th>Somo Analofundisha</th>
+            <th>Masomo Anayofundisha</th>
         </tr>
         {% for mwalimu in walimu %}
         <tr>
             <td>{{ mwalimu.employee_number }}</td>
             <td>{{ mwalimu.first_name }} {{ mwalimu.last_name }}</td>
             <td>{{ mwalimu.phone_number }}</td>
-            <td>{{ mwalimu.subject_specialty }}</td>
+            <td>
+                {% for somo in mwalimu.subjects.all %}
+                    {{ somo.name }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    <i>Hakuna somo</i>
+                {% endfor %}
+            </td>
         </tr>
         {% empty %}
         <tr><td colspan="4">Hakuna walimu waliowekwa bado.</td></tr>

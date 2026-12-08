@@ -24,6 +24,10 @@ def add_student(request):
             return redirect('student_list')
     else:
         form = StudentForm()
+        # Hapa tunachagua masomo yote ya lazima kiotomatiki
+        compulsory_subjects = Subject.objects.filter(is_compulsory=True)
+        form.fields['subjects'].initial = compulsory_subjects
+    
     return render(request, 'accounts/add_student.html', {'form': form})
 
 def teacher_list(request):
@@ -50,7 +54,8 @@ def add_subject(request):
         form = SubjectForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('subject_list')
+            return redirect('student_list')
     else:
         form = SubjectForm()
+    
     return render(request, 'accounts/add_subject.html', {'form': form})

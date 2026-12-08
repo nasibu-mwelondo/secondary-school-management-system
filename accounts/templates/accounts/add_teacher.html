@@ -22,9 +22,36 @@
         <h2>Ongeza Mwalimu Mpya</h2>
         <form method="POST">
             {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit" class="btn">Hifadhi Mwalimu</button>
-        </form>
+            {% for field in form %}
+        {% if field.name != 'subjects' %}
+            <div class="form-group">
+                <label>{{ field.label }}:</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div style="color: red; font-size: 12px;">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endif %}
+    {% endfor %}
+
+    <!-- Sehemu ya Masomo (Checkboxes) -->
+    <div class="form-group">
+        <label>Masomo Anayofundisha:</label>
+        <div style="background: #f9f9f9; padding: 10px; border-radius: 5px; max-height: 200px; overflow-y: auto;">
+            {% for checkbox in form.subjects %}
+                <div style="margin-bottom: 8px;">
+                    {{ checkbox.tag }}
+                    <label for="{{ checkbox.id_for_label }}" style="display: inline; margin-left: 5px; font-weight: normal;">
+                        {{ checkbox.choice_label }}
+                    </label>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <button type="submit" class="btn">Hifadhi Mwalimu</button>
+</form>
+
     </div>
 </body>
 </html>

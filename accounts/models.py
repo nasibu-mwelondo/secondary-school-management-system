@@ -1,7 +1,5 @@
 from django.db import models
 
-# Create your models here.
-
 class Student(models.Model):
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
@@ -13,18 +11,29 @@ class Student(models.Model):
         ('Form 3', 'Form 3'),
         ('Form 4', 'Form 4'),
     ])
-# Ongeza hii chini ya class Student
+    # ONGEZA HII HAPA:
+    subjects = models.ManyToManyField('Subject', blank=True, related_name='students')
+    
+    def __str__(self):
+        return f"{self.first_name} {self.last_name} ({self.admission_number})"
+
+
+class Subject(models.Model):
+    name = models.CharField(max_length=50)  
+    code = models.CharField(max_length=10, unique=True)  
+    description = models.TextField(blank=True, null=True)  
+    is_compulsory = models.BooleanField(default=False)
+    
+    def __str__(self):
+        return f"{self.name} ({self.code})"
+
+
 class Teacher(models.Model):
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
     employee_number = models.CharField(max_length=20, unique=True)
     phone_number = models.CharField(max_length=15)
-    subject_specialty = models.CharField(max_length=50)
+    subjects = models.ManyToManyField(Subject, blank=True, related_name='teachers')
+    
     def __str__(self):
-        return f"{self.first_name} {self.last_name} ({self.admission_number})"
-class Subject(models.Model):
-    name = models.CharField(max_length=50)  
-    code = models.CharField(max_length=10, unique=True)  
-    description = models.TextField(blank=True, null=True)  
-    def __str__(self):
-        return f"{self.name} ({self.code})"
+        return f"{self.first_name} {self.last_name}"
