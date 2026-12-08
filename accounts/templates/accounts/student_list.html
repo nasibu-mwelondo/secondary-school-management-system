@@ -1,35 +1,41 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Orodha ya Wanafunzi</title>
-    <style>
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid black; padding: 8px; text-align: left; }
-        th { background-color: #f2f2f2; }
-    </style>
-</head>
-<body>
-    <h1>Orodha ya Wanafunzi Shule</h1>
-    <a href="/wanafunzi/ongeza/" style="background-color: #27ae60; color: white; padding: 10px; text-decoration: none; border-radius: 5px; display: inline-block; margin-bottom: 20px;">+ Ongeza Mwanafunzi Mpya</a>
+{% extends 'accounts/base.html' %}
 
-    
-    <table>
-        <tr>
-            <th>Namba ya Kuingia</th>
-            <th>Jina Kamili</th>
-            <th>Darasa (Form)</th>
-        </tr>
-        {% for mwanafunzi in wanafunzi %}
-        <tr>
-            <td>{{ mwanafunzi.admission_number }}</td>
-            <td>{{ mwanafunzi.first_name }} {{ mwanafunzi.last_name }}</td>
-            <td>{{ mwanafunzi.form }}</td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="3">Hakuna wanafunzi waliowekwa bado.</td>
-        </tr>
-        {% endfor %}
+{% block title %}Wanafunzi{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Orodha ya Wanafunzi</h2>
+    <a href="/wanafunzi/ongeza/" class="btn btn-success">+ Ongeza Mwanafunzi</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped bg-white">
+        <thead class="table-dark">
+            <tr>
+                <th>Namba ya Kuingia</th>
+                <th>Jina Kamili</th>
+                <th>Darasa (Form)</th>
+                <th>Masomo Anayosoma</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for mwanafunzi in wanafunzi %}
+            <tr>
+                <td>{{ mwanafunzi.admission_number }}</td>
+                <td>{{ mwanafunzi.first_name }} {{ mwanafunzi.last_name }}</td>
+                <td>{{ mwanafunzi.form }}</td>
+                <td>
+                    {% for somo in mwanafunzi.subjects.all %}
+                        <span class="badge bg-info text-dark">{{ somo.name }}</span>
+                    {% empty %}
+                        <i>Hakuna somo</i>
+                    {% endfor %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="text-center">Hakuna wanafunzi waliowekwa bado.</td></tr>
+            {% endfor %}
+        </tbody>
     </table>
-</body>
-</html>
+</div>
+{% endblock %}
