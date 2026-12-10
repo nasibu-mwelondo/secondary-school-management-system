@@ -1,0 +1,41 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Mahudhurio{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Orodha ya Mahudhurio</h2>
+    <a href="/mahudhurio/ongeza/" class="btn btn-success">+ Ongeza Mahudhurio</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped bg-white">
+        <thead class="table-dark">
+            <tr>
+                <th>Tarehe</th>
+                <th>Mwanafunzi</th>
+                <th>Darasa</th>
+                <th>Hali</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for mahudhurio in mahudhurio %}
+            <tr>
+                <td>{{ mahudhurio.date }}</td>
+                <td>{{ mahudhurio.student.first_name }} {{ mahudhurio.student.last_name }}</td>
+                <td>{{ mahudhurio.student.form }}</td>
+                <td>
+                    {% if mahudhurio.is_present %}
+                        <span class="badge bg-success">Alikuwepo</span>
+                    {% else %}
+                        <span class="badge bg-danger">Hakuwepo</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="text-center">Hakuna mahudhurio yaliyowekwa bado.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from .models import Student, Teacher, Subject
+from .models import Student, Teacher, Subject, Attendance
 from .forms import StudentForm, TeacherForm, SubjectForm
 
 def dashboard(request):
@@ -59,3 +59,18 @@ def add_subject(request):
         form = SubjectForm()
     
     return render(request, 'accounts/add_subject.html', {'form': form})
+from .forms import StudentForm, TeacherForm, SubjectForm, AttendanceForm
+
+def attendance_list(request):
+    mahudhurio = Attendance.objects.all().order_by('-date')
+    return render(request, 'accounts/attendance_list.html', {'mahudhurio': mahudhurio})
+
+def add_attendance(request):
+    if request.method == 'POST':
+        form = AttendanceForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('attendance_list')
+    else:
+        form = AttendanceForm()
+    return render(request, 'accounts/add_attendance.html', {'form': form})

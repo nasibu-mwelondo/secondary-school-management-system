@@ -1,5 +1,5 @@
 from django import forms
-from .models import Student, Teacher, Subject
+from .models import Student, Teacher, Subject, Attendance
 
 # 1. Fomu ya Mwanafunzi
 class StudentForm(forms.ModelForm):
@@ -39,4 +39,15 @@ class SubjectForm(forms.ModelForm):
             'code': forms.TextInput(attrs={'class': 'form-control'}),
             'description': forms.Textarea(attrs={'class': 'form-control', 'rows': 3}),
             'is_compulsory': forms.CheckboxInput(attrs={'class':'form-check-input'})
+        }
+        from .models import Student, Teacher, Subject, Attendance
+
+class AttendanceForm(forms.ModelForm):
+    class Meta:
+        model = Attendance
+        fields = ['student', 'date', 'is_present']
+        widgets = {
+            'student': forms.Select(attrs={'class': 'form-control'}),
+            'date': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
+            'is_present': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
         }

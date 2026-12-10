@@ -7,6 +7,8 @@ urlpatterns = [
     path('wanafunzi/ongeza/', views.add_student, name='add_student'),
     path('walimu/', views.teacher_list, name='teacher_list'),    
     path('walimu/ongeza/', views.add_teacher, name='add_teacher'), 
-     path('masomo/', views.subject_list, name='subject_list'),
-        path('masomo/ongeza/', views.add_subject, name='add_subject'),
-]
+    path('masomo/', views.subject_list, name='subject_list'),
+    path('masomo/ongeza/', views.add_subject, name='add_subject'),
+    path('mahudhurio/', views.attendance_list, name='attendance_list'),
+    path('mahudhurio/ongeza/', views.add_attendance, name='add_attendance'),
+]   

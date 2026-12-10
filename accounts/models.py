@@ -37,3 +37,14 @@ class Teacher(models.Model):
     
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
+class Attendance(models.Model):
+    student = models.ForeignKey(Student, on_delete=models.CASCADE)
+    date = models.DateField()
+    is_present = models.BooleanField(default=True)  # True = Alikuwepo, False = Hakuwepo
+    
+    class Meta:
+        unique_together = ('student', 'date')  # Mwanafunzi hawezi kuwa na mahudhurio mawili siku moja
+    
+    def __str__(self):
+        status = "Alikuwepo" if self.is_present else "Hakuwepo"
+        return f"{self.student.first_name} - {self.date} ({status})"    
