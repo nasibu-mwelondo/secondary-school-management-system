@@ -1,0 +1,37 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Matokeo{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Orodha ya Matokeo</h2>
+    <a href="/matokeo/ongeza/" class="btn btn-success">+ Ongeza Matokeo</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped bg-white">
+        <thead class="table-dark">
+            <tr>
+                <th>Tarehe</th>
+                <th>Mwanafunzi</th>
+                <th>Somo</th>
+                <th>Mtihani</th>
+                <th>Alama</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for result in matokeo %}
+            <tr>
+                <td>{{ result.date }}</td>
+                <td>{{ result.student.first_name }} {{ result.student.middle_name|default:"" }} {{ result.student.last_name }}</td>
+                <td>{{ result.subject.name }}</td>
+                <td>{{ result.exam_name }}</td>
+                <td><strong>{{ result.marks }}</strong></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center">Hakuna matokeo yaliyowekwa bado.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

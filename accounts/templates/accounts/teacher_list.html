@@ -22,7 +22,7 @@
             {% for mwalimu in walimu %}
             <tr>
                 <td>{{ mwalimu.employee_number }}</td>
-                <td>{{ mwalimu.first_name }} {{ mwalimu.last_name }}</td>
+        <td>{{ mwalimu.first_name }} {{mwalimu.middle_name|default:""}} {{ mwalimu.last_name }}</td>
                 <td>{{ mwalimu.phone_number }}</td>
                 <td>
                     {% for somo in mwalimu.subjects.all %}

@@ -1,0 +1,51 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Ripoti ya {{ mwanafunzi.first_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Ripoti ya Mwanafunzi: {{ mwanafunzi.first_name }} {{ mwanafunzi.middle_name|default:"" }} {{ mwanafunzi.last_name }}</h2>
+    <a href="/wanafunzi/" class="btn btn-secondary">Rudi kwenye Wanafunzi</a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <p><strong>Namba ya Kuingia:</strong> {{ mwanafunzi.admission_number }}</p>
+        <p><strong>Darasa:</strong> {{ mwanafunzi.form }}</p>
+        <p><strong>Wastani wa Alama:</strong> 
+            {% if wastani >= 80 %}
+                <span class="badge bg-success">{{ wastani }}%</span>
+            {% elif wastani >= 50 %}
+                <span class="badge bg-warning text-dark">{{ wastani }}%</span>
+            {% else %}
+                <span class="badge bg-danger">{{ wastani }}%</span>
+            {% endif %}
+        </p>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped bg-white">
+        <thead class="table-dark">
+            <tr>
+                <th>Somo</th>
+                <th>Mtihani</th>
+                <th>Alama</th>
+                <th>Tarehe</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for result in matokeo %}
+            <tr>
+                <td>{{ result.subject.name }}</td>
+                <td>{{ result.exam_name }}</td>
+                <td><strong>{{ result.marks }}</strong></td>
+                <td>{{ result.date }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="text-center">Hakuna matokeo yaliyowekwa bado.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
