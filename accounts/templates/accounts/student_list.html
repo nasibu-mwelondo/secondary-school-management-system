@@ -1,39 +1,39 @@
 {% extends 'accounts/base.html' %}
 
-{% block title %}Wanafunzi{% endblock %}
+{% block title %}Masomo{% endblock %}
 
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2>Orodha ya Wanafunzi</h2>
-    <a href="/wanafunzi/ongeza/" class="btn btn-success">+ Ongeza Mwanafunzi</a>
+    <h2>Orodha ya Masomo</h2>
+    <a href="/masomo/ongeza/" class="btn btn-success">+ Ongeza Somo</a>
 </div>
 
 <div class="table-responsive">
     <table class="table table-bordered table-striped bg-white">
         <thead class="table-dark">
             <tr>
-                <th>Namba ya Kuingia</th>
-                <th>Jina Kamili</th>
-                <th>Darasa (Form)</th>
-                <th>Masomo Anayosoma</th>
+                <th>Jina la Somo</th>
+                <th>Msimbo</th>
+                <th>Maelezo</th>
+                <th>Ni la Lazima?</th>
             </tr>
         </thead>
         <tbody>
-            {% for mwanafunzi in wanafunzi %}
+            {% for somo in masomo %}
             <tr>
-                <td>{{ mwanafunzi.admission_number }}</td>
-                <td>{{ mwanafunzi.first_name }} {{ mwanafunzi.last_name }}</td>
-                <td>{{ mwanafunzi.form }}</td>
+                <td>{{ somo.name }}</td>
+                <td>{{ somo.code }}</td>
+                <td>{{ somo.description }}</td>
                 <td>
-                    {% for somo in mwanafunzi.subjects.all %}
-                        <span class="badge bg-info text-dark">{{ somo.name }}</span>
-                    {% empty %}
-                        <i>Hakuna somo</i>
-                    {% endfor %}
+                    {% if somo.is_compulsory %}
+                        <span class="badge bg-success">Ndio</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Hapana</span>
+                    {% endif %}
                 </td>
             </tr>
             {% empty %}
-            <tr><td colspan="4" class="text-center">Hakuna wanafunzi waliowekwa bado.</td></tr>
+            <tr><td colspan="4" class="text-center">Hakuna masomo waliowekwa bado.</td></tr>
             {% endfor %}
         </tbody>
     </table>

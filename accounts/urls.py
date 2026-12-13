@@ -11,4 +11,5 @@ urlpatterns = [
     path('masomo/ongeza/', views.add_subject, name='add_subject'),
     path('mahudhurio/', views.attendance_list, name='attendance_list'),
     path('mahudhurio/ongeza/', views.add_attendance, name='add_attendance'),
+    path('mahudhurio/ripoti/', views.attendance_report, name='attendance_report'),
 ]   

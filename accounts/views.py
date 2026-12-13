@@ -74,3 +74,58 @@ def add_attendance(request):
     else:
         form = AttendanceForm()
     return render(request, 'accounts/add_attendance.html', {'form': form})
+from django.db.models import Count, Q
+
+def attendance_report(request):
+    # Tunachukua wanafunzi wote na kuhesabu mahudhurio yao
+    wanafunzi = Student.objects.annotate(
+        total_present=Count('attendance', filter=Q(attendance__is_present=True)),
+        total_absent=Count('attendance', filter=Q(attendance__is_present=False)),
+        total_days=Count('attendance')
+    )
+    
+    # Tunatengeneza orodha ya ripoti
+    ripoti = []
+    for mwanafunzi in wanafunzi:
+        if mwanafunzi.total_days > 0:
+            asilimia = (mwanafunzi.total_present / mwanafunzi.total_days) * 100
+        else:
+            asilimia = 0
+        
+        ripoti.append({
+            'mwanafunzi': mwanafunzi,
+            'total_present': mwanafunzi.total_present,
+            'total_absent': mwanafunzi.total_absent,
+            'total_days': mwanafunzi.total_days,
+            'asilimia': round(asilimia, 1)
+        })
+    
+    return render(request, 'accounts/attendance_report.html', {'ripoti': ripoti})
+
+from django.db.models import Count, Q
+
+def attendance_report(request):
+    # Tunachukua wanafunzi wote na kuhesabu mahudhurio yao
+    wanafunzi = Student.objects.annotate(
+        total_present=Count('attendance', filter=Q(attendance__is_present=True)),
+        total_absent=Count('attendance', filter=Q(attendance__is_present=False)),
+        total_days=Count('attendance')
+    )
+    
+    # Tunatengeneza orodha ya ripoti
+    ripoti = []
+    for mwanafunzi in wanafunzi:
+        if mwanafunzi.total_days > 0:
+            asilimia = (mwanafunzi.total_present / mwanafunzi.total_days) * 100
+        else:
+            asilimia = 0
+        
+        ripoti.append({
+            'mwanafunzi': mwanafunzi,
+            'total_present': mwanafunzi.total_present,
+            'total_absent': mwanafunzi.total_absent,
+            'total_days': mwanafunzi.total_days,
+            'asilimia': round(asilimia, 1)
+        })
+    
+    return render(request, 'accounts/attendance_report.html', {'ripoti': ripoti})

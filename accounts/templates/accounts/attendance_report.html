@@ -1,0 +1,47 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Ripoti ya Mahudhurio{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Ripoti ya Mahudhurio</h2>
+    <a href="/mahudhurio/" class="btn btn-secondary">Rudi kwenye Mahudhurio</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped bg-white">
+        <thead class="table-dark">
+            <tr>
+                <th>Mwanafunzi</th>
+                <th>Darasa</th>
+                <th>Siku Alizokuwepo</th>
+                <th>Siku Alizokosa</th>
+                <th>Jumla ya Siku</th>
+                <th>Asilimia</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in ripoti %}
+            <tr>
+                <td>{{ item.mwanafunzi.first_name }} {{ item.mwanafunzi.last_name }}</td>
+                <td>{{ item.mwanafunzi.form }}</td>
+                <td><span class="badge bg-success">{{ item.total_present }}</span></td>
+                <td><span class="badge bg-danger">{{ item.total_absent }}</span></td>
+                <td>{{ item.total_days }}</td>
+                <td>
+                    {% if item.asilimia >= 80 %}
+                        <span class="badge bg-success">{{ item.asilimia }}%</span>
+                    {% elif item.asilimia >= 50 %}
+                        <span class="badge bg-warning text-dark">{{ item.asilimia }}%</span>
+                    {% else %}
+                        <span class="badge bg-danger">{{ item.asilimia }}%</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" class="text-center">Hakuna data ya mahudhurio bado.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
