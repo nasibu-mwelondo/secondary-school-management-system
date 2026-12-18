@@ -1,0 +1,28 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Portal ya Mzazi{% endblock %}
+{% block content %}
+<h2>Karibu, {{ mzazi.first_name }} {{ mzazi.last_name }}</h2>
+<h4>Taarifa za Mwanafunzi: {{ mwanafunzi.first_name }} {{ mwanafunzi.last_name }}</h4>
+<h4>Matokeo</h4>
+<table class="table table-bordered">
+    <thead><tr><th>Somo</th><th>Alama</th></tr></thead>
+    <tbody>
+    {% for r in matokeo %}
+        <tr><td>{{ r.subject.name }}</td><td>{{ r.marks }}</td></tr>
+    {% empty %}
+        <tr><td colspan="2">Hakuna matokeo bado.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+<h4>Mahudhurio</h4>
+<table class="table table-bordered">
+    <thead><tr><th>Tarehe</th><th>Hali</th></tr></thead>
+    <tbody>
+    {% for a in mahudhurio %}
+        <tr><td>{{ a.date }}</td><td>{% if a.is_present %}Alikuwepo{% else %}Hakuwepo{% endif %}</td></tr>
+    {% empty %}
+        <tr><td colspan="2">Hakuna mahudhurio bado.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -16,6 +16,7 @@
                 <th>Jina Kamili</th>
                 <th>Darasa (Form)</th>
                 <th>Masomo Anayosoma</th>
+                <th>Username</th>
             </tr>
         </thead>
         <tbody>
@@ -23,6 +24,7 @@
             <tr>
                 <td>{{ mwanafunzi.admission_number }}</td>
                 <td>{{ mwanafunzi.first_name }} {{ mwanafunzi.middle_name|default:""}} {{ mwanafunzi.last_name }}</td>
+                <td>{{ mwanafunzi.user.username }}</td>
                 <td>{{ mwanafunzi.form }}</td>
                 <td>
                     {% for somo in mwanafunzi.subjects.all %}
